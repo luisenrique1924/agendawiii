@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="MobileOptimized" content="width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos del Paciente</title>
+    <link href="css/stylecarga.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="css/style_datos_paciente.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery-3.6.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+</head>
+<body>
+  <div id="contenedor_carga">
+     <div id="carga"></div>
+  </div>
+  <div class="container-fluid pt-2 px-2">
+    <div class="row g-2">
+      <div class="col-sm-12 col-xl-12">
+      <a id="btn1" href="datos_personales.html?idpaciente=123"
+        class="btn btn-secondary" tabindex="-1" role="button" aria-disabled="true">Datos</a>
+      <a id="btn2" href="odontograma.html?idpaciente=123" 
+        class="btn btn-light" tabindex="-1" role="button" aria-disabled="true">Examen odontológico</a>
+      <a id="btn3" href="nutricion.html?idpaciente=123"
+        class="btn btn-light" tabindex="-1" role="button" aria-disabled="true">Examen Nutricional</a>
+      <a id="btn4" href="psicologia.html?idpaciente=123"
+        class="btn btn-light" tabindex="-1" role="button" aria-disabled="true">Examen Psicologico</a>
+      <a id="btn5" href="examen_psicologico.html?idpaciente=123"
+        class="btn btn-secondary" tabindex="-1" role="button" aria-disabled="true">Imagenes</a>
+      <a id="btn6" href="img_r.html?idpaciente=123"
+        class="btn btn-secondary" tabindex="-1" role="button" aria-disabled="true">Radiografias</a>
+      <a id="btn7" href="documentos.html?idpaciente=123"
+        class="btn btn-secondary" tabindex="-1" role="button" aria-disabled="true">Documentos</a>
+        <a id="btn8" href="tratamiento.html?idpaciente=123"
+          class="btn btn-secondary" tabindex="-1" role="button" aria-disabled="true">Tratamiento</a>
+      </div>
+    </div>
+  </div>
+  
+    <form action="modificar/modificar_paciente.html" method="POST">
+        <input type="hidden" name="idpaciente" value="123">
+        <div class="container-fluid pt-4 px-4">
+                <p>Información Personal</p>
+            <div class="row g-4">
+                <div class="col-sm-6 col-xl-6">
+                    <label>Nombre:</label>
+                    <input type="text" class="form-control" value="María" name="nombre" required>
+                </div>
+                <div class="col-sm-6 col-xl-6">
+                    <label>Apellidos:</label>
+                    <input type="text" class="form-control" value="González López" placeholder="Apellidos" name="apellidos" required>
+                </div>
+                <div class="col-sm-6 col-xl-6">
+                    <label>Dni:</label>
+                    <input type="text" class="form-control" value="76543210" placeholder="DNI" name="dni">
+                </div>
+                <div class="col-sm-6 col-xl-6">
+                    <label>Genero:</label>
+                    <select type="text" name="genero" class="form-select" autocomplete="off">
+                        <option selected>Femenino</option>
+                        <option>Femenino</option>
+                        <option>Masculino</option>
+                    </select>
+                </div>
+                <div class="col-sm-6 col-xl-6">
+                    <label>Fecha de Nacimiento:</label>
+                    <input type="date" id="nacimiento" class="form-control" value="2012-05-15" oninput="calcularEdad()" name="fecha">
+                </div>
+                <div class="col-sm-6 col-xl-6">
+                    <label>Nacionalidad:</label>
+                    <select type="text" name="nacionalidad" class="form-select" autocomplete="off">
+                        <option selected>Peruano</option>
+                        <option>Peruano</option>
+                        <option>Venezolano</option>
+                        <option>Colombiano</option>
+                        <option>Ecuatoriano</option>
+                        <option>Chileno</option>
+                        <option>Otro...</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid pt-4 px-4">
+            <p>Información Académica</p>
+            <div class="row g-4">
+                <div class="col-sm-6 col-xl-6">
+                    <label>Escuela:</label>
+                    <select type="text" class="form-select" name="escuela">
+                        <option selected>Escuela Primaria San Martín</option>
+                        <option>Escuela Primaria San Martín</option>
+                        <option>Colegio Nacional María Parado de Bellido</option>
+                        <option>Institución Educativa Santa Rosa</option>
+                        <option>Colegio Peruano Alemán</option>
+                    </select>
+                </div>
+                <div class="col-sm-6 col-xl-6">
+                    <label>Grado y sección:</label>
+                    <input type="text" class="form-control" value="5to A" name="seccion" style="text-transform: uppercase;">
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid pt-4 px-4">
+            <p>Información del contacto</p>
+            <div class="row g-4">
+                <div class="col-sm-6 col-xl-6">
+                    <label>Telefono:</label>
+                    <input type="text" class="form-control" placeholder="Telefono" value="987654321" name="telefono">
+                </div>
+                <div class="col-sm-6 col-xl-6">
+                    <label>Provincia:</label>
+                    <input type="text" class="form-control" placeholder="Provincia" value="Lima" name="provincia">
+                </div>
+                <div class="col-sm-6 col-xl-6">
+                    <label>Distrito:</label>
+                    <input type="text" class="form-control" placeholder="Distrito" value="Miraflores" name="distrito">
+                </div>
+                <div class="col-sm-6 col-xl-6">
+                    <label>Direccion:</label>
+                    <input type="text" class="form-control" placeholder="Dirección" value="Av. Larco 123" name="direccion">
+                </div>
+                <div class="col-sm-6 col-xl-6">
+                    <label>Años:</label>
+                    <input type="text" class="form-control" id="edad" value="11" name="edad">
+                </div>
+                <div class="col-sm-6 col-xl-6">
+                    <label>Meses:</label>
+                    <input type="text" class="form-control" id="meses" value="7" name="meses">
+                </div>
+            </div>
+        </div>      
+        <input id="actualizar" class="btn" type="submit" value="Actualizar">
+    </form>
+</body>
+<script>
+    window.onpageshow = function() {
+        var contenedor = document.getElementById('contenedor_carga');
+        contenedor.style.visibility = 'hidden';
+        contenedor.style.opacity = '0';
+    }
+    
+    function calcularEdad(){
+        var fechaDeNacimiento = new Date(document.getElementById("nacimiento").value);
+        var hoy = new Date();
+        var edad = ((hoy - fechaDeNacimiento) / (1000*60*60*24*365)).toFixed(0);
+        var meses = ((hoy - fechaDeNacimiento) / (1000*60*60*24*365)).toFixed(1);
+        var edadmeses = parseInt(((meses - edad)*10).toFixed(0));
+        
+        if(edadmeses < 0){
+           document.getElementById("edad").value = edad - 1;
+           document.getElementById("meses").value = (12 + edadmeses);
+        } else {
+           document.getElementById("edad").value = edad;
+           document.getElementById("meses").value = edadmeses;
+        }
+    }
+</script>
+</html>
